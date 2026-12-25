@@ -93,9 +93,4 @@ class ModelTrainer:
 
     def train(self, df, test_size=0.2):
         model, x_test, y_test, predictions = train_model(df, test_size)
-        return {
-            "model": model,
-            "x_test": x_test,
-            "y_test": y_test,
-            "predictions": predictions,
-        }
+        return model,x_test,y_test
