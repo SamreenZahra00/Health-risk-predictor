@@ -1,1 +1,56 @@
+import streamlit as st
 
+from core.pipeline import HealthPipeline
+
+@st.cache_resource
+def load_pipeline():
+    pipeline = HealthPipeline("healthcare-dataset-stroke-data.csv")
+    pipeline.run()
+    return pipeline
+
+st.title("Stroke Risk Predictor")
+st.write("Enter patient details to estimate the risk of stroke.")
+
+pipeline = load_pipeline()
+
+st.subheader("Model performance")
+st.write(pipeline.evaluate())
+
+st.subheader("Patient details")
+
+with st.form("patient_form"):
+    gender = st.selectbox("Gender", ["Male", "Female", "Other"])
+    age = st.number_input("Age", min_value=0, max_value=120, value=50)
+    hypertension = st.selectbox("Hypertension", [0, 1])
+    heart_disease = st.selectbox("Heart disease", [0, 1])
+    ever_married = st.selectbox("Ever married", ["Yes", "No"])
+    work_type = st.selectbox(
+        "Work type",
+        ["Private", "Self-employed", "Govt_job", "children", "Never_worked"],
+    )
+    residence_type = st.selectbox("Residence type", ["Urban", "Rural"])
+    avg_glucose_level = st.number_input(
+        "Average glucose level", min_value=0.0, value=100.0
+    )
+    bmi = st.number_input("BMI", min_value=0.0, value=25.0)
+    smoking_status = st.selectbox(
+        "Smoking status",
+        ["never smoked", "formerly smoked", "smokes", "Unknown"],
+    )
+    submitted = st.form_submit_button("Predict risk")
+
+if submitted:
+    patient = {
+        "gender": gender,
+        "age": age,
+        "hypertension": hypertension,
+        "heart_disease": heart_disease,
+        "ever_married": ever_married,
+        "work_type": work_type,
+        "Residence_type": residence_type,
+        "avg_glucose_level": avg_glucose_level,
+        "bmi": bmi,
+        "smoking_status": smoking_status,
+    }
+    risk = pipeline.predict_risk(patient)
+    st.metric("Estimated stroke risk", f"{risk:.1%}")
