@@ -14,7 +14,11 @@ st.write("Enter patient details to estimate the risk of stroke.")
 pipeline = load_pipeline()
 
 st.subheader("Model performance")
-st.write(pipeline.evaluate())
+metrics = pipeline.evaluate()
+col1, col2, col3 = st.columns(3)
+col1.metric("Accuracy", f"{metrics['Accuracy']:.1%}")
+col2.metric("Precision", f"{metrics['Precision']:.1%}")
+col3.metric("Recall", f"{metrics['Recall']:.1%}")
 st.subheader("Charts")
 for fig in create_charts(pipeline.data):
     st.pyplot(fig,use_container_width=True)
