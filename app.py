@@ -56,7 +56,7 @@ if submitted:
     }
     risk = pipeline.predict_risk(patient)
     st.metric("Estimated stroke risk", f"{risk:.1%}")
-st.progress(risk)
+    st.progress(risk)
 
     if risk >= 0.5:
         st.error("High Risk of Stroke")
