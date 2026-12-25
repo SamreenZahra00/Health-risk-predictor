@@ -9,3 +9,7 @@
 - Checked age, BMI and glucose patterns
 - Compared model performance using accuracy and precision
 
+## Front-End Development
+- Designed the user interface using Streamlit
+- Created input fields for age, BMI, glucose and blood pressure
+- Added prediction result display for users
