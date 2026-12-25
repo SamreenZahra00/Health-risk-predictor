@@ -138,3 +138,11 @@ class Analyzer:
     def analyze(self):
         run_analysis(self.df)
         return get_numeric_statistics(self.df)
+    def summary(self):
+        return get_numeric_statistics(self.df)
+
+    def correlation(self):
+        return get_correlation(self.df)
+
+    def outliers(self):
+        return detect_outliers(self.df)
