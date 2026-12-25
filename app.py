@@ -17,7 +17,7 @@ st.subheader("Model performance")
 st.write(pipeline.evaluate())
 st.subheader("Charts")
 for fig in create_charts(pipeline.data):
-    st.pyplot(fig)
+    st.pyplot(fig,use_container_width=True)
 st.subheader("Patient details")
 
 with st.form("patient_form"):
@@ -56,3 +56,23 @@ if submitted:
     }
     risk = pipeline.predict_risk(patient)
     st.metric("Estimated stroke risk", f"{risk:.1%}")
+st.progress(risk)
+
+    if risk >= 0.5:
+        st.error("High Risk of Stroke")
+    elif risk >= 0.25:
+        st.warning("Medium Risk of Stroke")
+    else:
+        st.success("Low Risk of Stroke")
+
+    st.write("Main risk factors:")
+    if avg_glucose_level > 140:
+        st.write("- High glucose level")
+    if bmi > 30:
+        st.write("- High BMI")
+    if hypertension == 1:
+        st.write("- Hypertension")
+    if age > 60:
+        st.write("- Age above 60")
+
+    st.caption("This app is for educational purposes only, not medical advice.")
