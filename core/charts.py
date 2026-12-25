@@ -79,3 +79,12 @@ def create_charts(df):
     glucose_chart(df)
 
     correlation_chart(df)
+ # Wrapper class for pipeline compatibility
+class ChartGenerator:
+    """Wraps create_charts() so pipeline.py can use it."""
+
+    def __init__(self, df):
+        self.df = df
+
+    def generate_all(self):
+        create_charts(self.df)
