@@ -1,5 +1,5 @@
 import streamlit as st
-
+st.set_page_config(page_title="HEALTH RISK PREDICTOR",page_icon="🩺",layout="wide")
 from core.pipeline import HealthPipeline
 from core.charts import create_charts
 @st.cache_resource
