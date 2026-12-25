@@ -85,3 +85,12 @@ def train_model(df):
     print(confusion_matrix(y_test, predictions))
 
     return model, X_test, y_test, predictions
+class ModelTrainer:
+    """Wrapper so pipeline.py can use train_model() as a class."""
+
+    def __init__(self, preprocessor=None):
+        self.preprocessor = preprocessor
+
+    def train(self, df, test_size=0.2):
+        model, x_test, y_test, predictions = train_model(df)
+        return model, x_test, y_test
