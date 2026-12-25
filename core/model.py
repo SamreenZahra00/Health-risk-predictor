@@ -13,7 +13,7 @@ from sklearn.metrics import confusion_matrix
 
 
 # Main function
-def train_model(df):
+def train_model(df,test_size=0.2):
 
     # Separate input and output
     X = df.drop("stroke", axis=1)
@@ -54,7 +54,7 @@ def train_model(df):
     X_train, X_test, y_train, y_test = train_test_split(
         X,
         y,
-        test_size=0.2,
+        test_size=test_size,
         random_state=42,
         stratify=y
     )
@@ -92,5 +92,10 @@ class ModelTrainer:
         self.preprocessor = preprocessor
 
     def train(self, df, test_size=0.2):
-        model, x_test, y_test, predictions = train_model(df)
-        return model, x_test, y_test
+        model, x_test, y_test, predictions = train_model(df, test_size)
+        return {
+            "model": model,
+            "x_test": x_test,
+            "y_test": y_test,
+            "predictions": predictions,
+        }
