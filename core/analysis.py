@@ -128,3 +128,13 @@ def run_analysis(df):
     print(get_target_distribution(df))
 
     print("\nAnalysis completed successfully!")
+# Wrapper class for pipeline compatibility
+class Analyzer:
+    """Wraps the analysis functions above so pipeline.py can use them."""
+
+    def __init__(self, df):
+        self.df = df
+
+    def analyze(self):
+        run_analysis(self.df)
+        return get_numeric_statistics(self.df)
