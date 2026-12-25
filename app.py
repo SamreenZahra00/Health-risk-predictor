@@ -1,7 +1,7 @@
 import streamlit as st
 
 from core.pipeline import HealthPipeline
-
+from core.charts import create_charts
 @st.cache_resource
 def load_pipeline():
     pipeline = HealthPipeline("healthcare-dataset-stroke-data.csv")
@@ -15,7 +15,9 @@ pipeline = load_pipeline()
 
 st.subheader("Model performance")
 st.write(pipeline.evaluate())
-
+st.subheader("Charts")
+for fig in create_charts(pipeline.clean_data):
+    st.pyplot(fig)
 st.subheader("Patient details")
 
 with st.form("patient_form"):
