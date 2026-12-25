@@ -16,7 +16,7 @@ pipeline = load_pipeline()
 st.subheader("Model performance")
 st.write(pipeline.evaluate())
 st.subheader("Charts")
-for fig in create_charts(pipeline.clean_data):
+for fig in create_charts(pipeline.data):
     st.pyplot(fig)
 st.subheader("Patient details")
 
