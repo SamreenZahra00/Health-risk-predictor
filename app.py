@@ -73,4 +73,139 @@ all_data = pd.concat([data, pd.DataFrame(added)], ignore_index=True) if added el
 
 st.sidebar.header("Controls")
 ages = st.sidebar.slider("Age range", 0, 120, (0, 120))
-number = st.sidebar.selectbox("Number to
+number = st.sidebar.selectbox("Number to plot", NUMBERS)
+category = st.sidebar.selectbox("Compare stroke rate by", WORDS)
+view = all_data[all_data["age"].between(ages[0], ages[1])]
+if view.empty:
+    st.info("No patients in this age range.")
+    st.stop()
+
+def new_chart(title, x="", y=""):
+    fig, ax = plt.subplots()
+    ax.set_title(title); ax.set_xlabel(x); ax.set_ylabel(y)
+    return fig, ax
+
+def pie_chart(df):
+    fig, ax = new_chart("Patients with and without stroke")
+    ax.pie([(df["stroke"] == 0).sum(), (df["stroke"] == 1).sum()],
+           labels=NAMES, colors=COLORS, autopct="%1.1f%%")
+    return fig
+
+def bar_chart(df, column):
+    rate = df.groupby(column)["stroke"].mean() * 100
+    fig, ax = new_chart(f"Stroke rate by {column}", column,
+                        "Patients with stroke (%)")
+    ax.bar(rate.index.astype(str), rate.values)
+    ax.tick_params(axis="x", rotation=30); fig.tight_layout()
+    return fig
+    def histogram(df, column):
+    fig, ax = new_chart(f"Distribution of {column}", column, "Patients")
+    ax.hist(df[column], bins=25)
+    return fig
+
+def box_plot(df, column):
+    fig, ax = new_chart(f"{column} by stroke", "Group", column)
+    ax.boxplot([df.loc[df["stroke"] == v, column] for v in [0, 1]])
+    ax.set_xticks([1, 2], NAMES)
+    return fig
+
+def scatter_chart(df):
+    fig, ax = new_chart("Age and glucose level", "Age", "Glucose level")
+    for v in [0, 1]:
+        part = df[df["stroke"] == v]
+        ax.scatter(part["age"], part["avg_glucose_level"], s=10,
+                   alpha=0.5, color=COLORS[v], label=NAMES[v])
+    ax.legend()
+    return fig
+
+def heatmap(df):
+    table = df[NUMBERS + ["hypertension", "heart_disease", "stroke"]].corr()
+    fig, ax = new_chart("Correlation heatmap")
+    image = ax.imshow(table, cmap="coolwarm", vmin=-1, vmax=1)
+    ax.set_xticks(range(len(table)), table.columns, rotation=45, ha="right")
+    ax.set_yticks(range(len(table)), table.columns)
+    fig.colorbar(image, ax=ax); fig.tight_layout()
+    return fig
+    def confusion_chart(matrix):
+    fig, ax = new_chart("Confusion matrix", "Predicted", "Actual")
+    ax.imshow(matrix, cmap="Blues")
+    ax.set_xticks([0, 1], NAMES); ax.set_yticks([0, 1], NAMES)
+    for row in [0, 1]:
+        for col in [0, 1]:
+            ax.text(col, row, matrix[row][col], ha="center",
+                    bbox={"facecolor": "white"})
+    return fig
+
+def score_chart(score):
+    fig, ax = new_chart("Model risk score for this patient", "", "Score")
+    ax.bar(["This patient"], [score * 100],
+           color=COLORS[int(score >= 0.5)])
+    ax.axhline(50, linestyle="--", color="gray",
+               label="Higher-risk line")
+    ax.set_ylim(0, 100); ax.legend()
+    return fig
+
+def compare_chart(df, patient, column):
+    averages = [df.loc[df["stroke"] == v, column].mean() for v in [0, 1]]
+    fig, ax = new_chart(f"{column}: patient and averages", "", column)
+    ax.bar(NAMES + ["This patient"], averages + [patient[column]],
+           color=COLORS + ["blue"])
+    return fig
+
+def show(figures):
+    for figure in figures:
+        st.pyplot(figure); plt.close(figure)
+tab1, tab2, tab3, tab4 = st.tabs(
+    ["📊 Charts", "📁 Data", "🧠 Results", "🩺 Check"])
+
+with tab1:
+    st.write(f"Patients shown: {len(view)}")
+    if added:
+        st.info(f"{len(added)} added patient(s) included. "
+                "Their result is predicted, not confirmed.")
+    show([pie_chart(view), bar_chart(view, category),
+          histogram(view, number), box_plot(view, number),
+          scatter_chart(view), heatmap(view)])
+
+with tab2:
+    st.write("First 10 rows")
+    st.dataframe(view.head(10))
+    st.write("Statistics")
+    st.dataframe(view[NUMBERS].describe())
+    st.download_button("Download cleaned CSV",
+                       data.to_csv(index=False),
+                       "cleaned_data.csv", "text/csv")
+
+with tab3:
+    st.write("Tested on patients the model did not learn from.")
+    a, b, c = st.columns(3)
+    a.metric("Accuracy", f"{accuracy_score(y_test, predictions):.1%}")
+    b.metric("Stroke recall",
+             f"{recall_score(y_test, predictions):.1%}")
+    c.metric("Stroke precision",
+             f"{precision_score(y_test, predictions, zero_division=0):.1%}")
+    show([confusion_chart(confusion_matrix(y_test, predictions))])
+    with tab4:
+    yes_no = {"No": 0, "Yes": 1}
+    patient = {
+        "age": st.number_input("Age", 0, 120, 45),
+        "avg_glucose_level": st.number_input("Glucose level", 40, 300, 100),
+        "bmi": st.number_input("BMI", 10, 100, 28),
+        "hypertension": yes_no[st.selectbox("High blood pressure", yes_no)],
+        "heart_disease": yes_no[st.selectbox("Heart disease", yes_no)],
+    }
+    for word in WORDS:
+        patient[word] = st.selectbox(word, sorted(data[word].unique()))
+    row = pd.DataFrame([patient])[list(X_test.columns)]
+    score = float(model.predict_proba(row)[0][1])
+    high = score >= 0.5
+    st.markdown('<div class="badge ' + ("badge-high" if high else "badge-low") + '">'
+                + ("Higher risk, please see a doctor" if high else "Lower risk")
+                + "</div>", unsafe_allow_html=True)
+    st.caption("The score ranks risk. It is not the real chance of a stroke.")
+    show([score_chart(score)] + [compare_chart(data, patient, m) for m in NUMBERS])
+    new_row = {**patient, "stroke": int(score >= 0.5)}
+    st.button("Add this patient to the charts",
+              on_click=added.append, args=(new_row,))
+    if added:
+        st.button("Remove added patients", on_click=added.clear)
