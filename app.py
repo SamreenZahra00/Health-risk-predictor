@@ -98,6 +98,18 @@ div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
 div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] p {
     color: white !important;
 }
+button[data-baseweb="tab"], button[data-baseweb="tab"] * {
+    color: #075985 !important;
+    -webkit-text-fill-color: #075985 !important;
+    opacity: 1 !important;
+}
+button[data-baseweb="tab"][aria-selected="true"] {
+    background: linear-gradient(90deg, #22d3ee, #0284c7) !important;
+}
+button[data-baseweb="tab"][aria-selected="true"] * {
+    color: white !important;
+    -webkit-text-fill-color: white !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
