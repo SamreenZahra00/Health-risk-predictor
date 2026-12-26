@@ -89,6 +89,15 @@ div[data-testid="stAlert"] { border-radius: 20px; }
     background: rgba(255,255,255,.95); border-radius: 28px; padding: 24px;
     box-shadow: 0 16px 36px rgba(2,60,110,.22); color: #334155;
 }
+div[data-testid="stTabs"] button[role="tab"] p {
+    color: #075985 !important; font-weight: 700 !important;
+}
+div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
+    background: linear-gradient(90deg, #22d3ee, #0284c7) !important;
+}
+div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] p {
+    color: white !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
