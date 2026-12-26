@@ -112,9 +112,8 @@ st.warning("Student project to learn about stroke risk. "
            "It is not a medical diagnosis.")
 
 # ---------- Step A: load the data ----------
-uploaded = st.file_uploader("Upload a CSV (or use the default)", type=["csv"])
 try:
-    data = pd.read_csv(uploaded or DATA_PATH)
+    data = pd.read_csv(DATA_PATH)
 except Exception as error:
     st.error(f"Could not read the data: {error}")
     st.stop()
