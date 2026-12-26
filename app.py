@@ -185,27 +185,27 @@ with tab3:
     c.metric("Stroke precision",
              f"{precision_score(y_test, predictions, zero_division=0):.1%}")
     show([confusion_chart(confusion_matrix(y_test, predictions))])
-    with tab4:
-    yes_no = {"No": 0, "Yes": 1}
-    patient = {
-        "age": st.number_input("Age", 0, 120, 45),
-        "avg_glucose_level": st.number_input("Glucose level", 40, 300, 100),
-        "bmi": st.number_input("BMI", 10, 100, 28),
-        "hypertension": yes_no[st.selectbox("High blood pressure", yes_no)],
-        "heart_disease": yes_no[st.selectbox("Heart disease", yes_no)],
-    }
-    for word in WORDS:
-        patient[word] = st.selectbox(word, sorted(data[word].unique()))
-    row = pd.DataFrame([patient])[list(X_test.columns)]
-    score = float(model.predict_proba(row)[0][1])
-    high = score >= 0.5
-    st.markdown('<div class="badge ' + ("badge-high" if high else "badge-low") + '">'
-                + ("Higher risk, please see a doctor" if high else "Lower risk")
-                + "</div>", unsafe_allow_html=True)
-    st.caption("The score ranks risk. It is not the real chance of a stroke.")
-    show([score_chart(score)] + [compare_chart(data, patient, m) for m in NUMBERS])
-    new_row = {**patient, "stroke": int(score >= 0.5)}
-    st.button("Add this patient to the charts",
-              on_click=added.append, args=(new_row,))
-    if added:
-        st.button("Remove added patients", on_click=added.clear)
+      with tab4:
+         yes_no = {"No": 0, "Yes": 1}
+        patient = {
+            "age": st.number_input("Age", 0, 120, 45),
+            "avg_glucose_level": st.number_input("Glucose level", 40, 300, 100),
+            "bmi": st.number_input("BMI", 10, 100, 28),
+            "hypertension": yes_no[st.selectbox("High blood pressure", yes_no)],
+            "heart_disease": yes_no[st.selectbox("Heart disease", yes_no)],
+        }
+        for word in WORDS:
+            patient[word] = st.selectbox(word, sorted(data[word].unique()))
+        row = pd.DataFrame([patient])[list(X_test.columns)]
+        score = float(model.predict_proba(row)[0][1])
+        high = score >= 0.5
+        st.markdown('<div class="badge ' + ("badge-high" if high else "badge-low") + '">'
+                    + ("Higher risk, please see a doctor" if high else "Lower risk")
+                    + "</div>", unsafe_allow_html=True)
+        st.caption("The score ranks risk. It is not the real chance of a stroke.")
+        show([score_chart(score)] + [compare_chart(data, patient, m) for m in NUMBERS])
+        new_row = {**patient, "stroke": int(score >= 0.5)}
+        st.button("Add this patient to the charts",
+                  on_click=added.append, args=(new_row,))
+        if added:
+            st.button("Remove added patients", on_click=added.clear)
