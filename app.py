@@ -108,8 +108,6 @@ st.markdown(
     '<span class="chip">Instant Result</span>'
     '<span class="chip">Early Detection</span></div></div>',
     unsafe_allow_html=True)
-st.warning("Student project to learn about stroke risk. "
-           "It is not a medical diagnosis.")
 
 # ---------- Step A: load the data ----------
 try:
