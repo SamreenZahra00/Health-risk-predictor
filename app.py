@@ -1,5 +1,5 @@
 import streamlit as st
-st.set_page_config(page_title="HEALTH RISK PREDICTOR",page_icon="🩺",layout="wide")
+st.set_page_config(page_title="HEALTH RISK PREDICTOR",page_icon="🩺",layout="centered")
 from core.pipeline import HealthPipeline
 from core.charts import create_charts
 @st.cache_resource
@@ -8,8 +8,61 @@ def load_pipeline():
     pipeline.run()
     return pipeline
 
-st.title("Stroke Risk Predictor")
-st.write("Enter patient details to estimate the risk of stroke.")
+st.markdown("""
+<style>
+.stApp {
+    background: linear-gradient(180deg, #0b3d91 0%, #1e88c7 45%, #dff4ff 100%);
+}
+.block-container {
+    max-width: 480px;
+    padding-top: 2rem;
+}
+.hero {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.45);
+    border-radius: 32px;
+    padding: 32px 24px;
+    text-align: center;
+    color: white;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 20px 45px rgba(0,40,90,0.35);
+    margin-bottom: 22px;
+}
+.hero h1 { color: white; font-size: 38px; margin: 8px 0; }
+.hero span { color: #67e8f9; }
+.hero p { color: #e0f2fe; font-size: 15px; }
+div[data-testid="stForm"], .card {
+    background: rgba(255,255,255,0.88);
+    border-radius: 28px;
+    padding: 22px;
+    box-shadow: 0 14px 35px rgba(0,60,120,0.22);
+}
+.stButton > button, .stFormSubmitButton > button {
+    width: 100%;
+    border: none;
+    border-radius: 999px;
+    padding: 14px;
+    color: white;
+    font-weight: 700;
+    font-size: 16px;
+    background: linear-gradient(90deg, #38bdf8, #0891b2);
+    box-shadow: 0 10px 24px rgba(8,145,178,0.4);
+}
+input, .stSelectbox div[data-baseweb="select"] > div {
+    border-radius: 16px !important;
+}
+label { color: #0c4a6e !important; font-weight: 600 !important; }
+</style>
+""", unsafe_allow_html=True)
+
+st.markdown("""
+<div class="hero">
+  <div style="font-size:64px">🩺</div>
+  <h1>Stroke<span>Care</span></h1>
+  <p><b>Healthy Life, Confident You</b></p>
+  <p>Advanced care for early stroke risk detection.</p>
+</div>
+""", unsafe_allow_html=True)
 
 pipeline = load_pipeline()
 
