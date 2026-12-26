@@ -78,6 +78,19 @@ header[data-testid="stHeader"] { background: transparent; }
 .stTabs [aria-selected="true"] { background: rgba(255,255,255,.95); }
 .stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] { display: none; }
 
+.stTabs [data-baseweb="tab"], .stTabs [data-baseweb="tab"] * {
+    color: #0f2a43 !important;
+    -webkit-text-fill-color: #0f2a43 !important;
+    opacity: 1 !important;
+    font-weight: 600 !important;
+}
+.stTabs [aria-selected="true"] {
+    background: linear-gradient(90deg, #1d6fb8, #27b5c4) !important;
+}
+.stTabs [aria-selected="true"], .stTabs [aria-selected="true"] * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
 /* buttons */
 .stButton > button, .stDownloadButton > button {
     width: 100%; border: none; border-radius: 16px; padding: .7rem 1rem;
