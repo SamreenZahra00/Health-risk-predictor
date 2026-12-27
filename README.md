@@ -1,7 +1,7 @@
 ## Team Members
 - Samreen Zahra
 - Laiba Marriam
-- Shabihah Zahra
+- Shabiha Zahra
 ## Data Cleaning
 - Handled missing BMI values in the dataset
 - Removed duplicate rows and the ID column
