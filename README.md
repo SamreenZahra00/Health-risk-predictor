@@ -2,7 +2,7 @@
 - Samreen Zahra
 - Laiba Marriam
 - Shabihah Zahra
-## DATA CLEANING 
+## Data Cleaning
 - Handled missing BMI values in the dataset
 - Removed duplicate rows and the ID column
 - Encoded text columns like gender and smoking status into numbers
